@@ -5,11 +5,11 @@ FROM node:20-alpine AS builder
 WORKDIR /build
 
 # Copy package files for dependency installation
-COPY package.json ./
+COPY package.json package-lock.json ./
 COPY packages/ ./packages/
 
 # Install dependencies and build
-RUN npm install --ignore-scripts && npm run build
+RUN npm ci --ignore-scripts && npm run build
 
 # Stage 2: Runtime
 FROM node:20-alpine
@@ -20,7 +20,7 @@ LABEL description="Carapace - AI Agent Runtime Security Monitoring"
 WORKDIR /app
 
 # Copy only runtime artifacts from builder
-COPY --from=builder /build/package.json ./
+COPY --from=builder /build/package.json /build/package-lock.json ./
 COPY --from=builder /build/node_modules/ ./node_modules/
 COPY --from=builder /build/packages/core/package.json ./packages/core/
 COPY --from=builder /build/packages/core/dist/ ./packages/core/dist/
