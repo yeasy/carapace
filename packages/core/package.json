@@ -1,6 +1,13 @@
 {
   "name": "@carapace/core",
   "version": "0.12.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yeasy/carapace.git",
+    "directory": "packages/core"
+  },
+  "files": ["dist"],
   "description": "Core rule engine, event processing, and alerting for Carapace — AI agent runtime security.",
   "type": "module",
   "main": "dist/index.js",

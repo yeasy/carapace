@@ -248,7 +248,7 @@ As an open-source project, Carapace relies on community contributions and sponso
 | Factor | Plugin (chosen) | Sidecar (rejected) |
 |---|---|---|
 | Cross-platform | Pure TS, Windows/Mac/Linux | eBPF is Linux-only |
-| Install complexity | `openclaw plugins install carapace` | Standalone daemon, needs root |
+| Install complexity | `openclaw plugins install --link ./packages/adapter-openclaw` | Standalone daemon, needs root |
 | Data richness | Full semantic context (skill name, tool params, session) | Raw syscalls only |
 | Blocking | `before_tool_call` can reject calls | Can only kill process (too late) |
 | Performance | Negligible (in-process) | IPC + eBPF overhead |
@@ -738,7 +738,7 @@ carapace dismissals clear
 - [x] ClawHub listing (if applicable)
 - [x] Launch blog post draft
 
-**Done Criteria:** `openclaw plugins install carapace` works end-to-end
+**Done Criteria:** `openclaw plugins install --link ./packages/adapter-openclaw` works end-to-end
 
 ---
 

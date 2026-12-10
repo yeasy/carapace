@@ -44,6 +44,9 @@ jobs:
 
       - run: npm test
 
+      - name: Verify Core installs in a clean consumer project
+        run: bash scripts/smoke-install-core.sh
+
   build-image:
     name: Docker Image
     runs-on: ubuntu-latest

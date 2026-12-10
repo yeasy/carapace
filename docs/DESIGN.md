@@ -248,7 +248,7 @@ Carapace 是一个 **100% 开源** 的项目，所有功能对所有用户免费
 | 因素 | 插件（已选） | Sidecar（已弃） |
 |------|-------------|----------------|
 | 跨平台 | ✅ 纯 TS，Windows/Mac/Linux | ❌ eBPF 仅 Linux |
-| 安装复杂度 | `openclaw plugins install carapace` | 独立 daemon，需要 root 权限 |
+| 安装复杂度 | `openclaw plugins install --link ./packages/adapter-openclaw` | 独立 daemon，需要 root 权限 |
 | 数据丰富度 | 完整语义上下文（skill 名、工具参数、session） | 仅原始系统调用 |
 | 阻断能力 | `before_tool_call` 可拒绝调用 | 只能 kill 进程（太迟了） |
 | 性能开销 | 可忽略（进程内） | IPC + eBPF 开销 |
@@ -737,7 +737,7 @@ carapace dismissals clear
 - [x] ClawHub 上架（如适用）
 - [x] 发布博文草稿
 
-**完成标准：** `openclaw plugins install carapace` 端到端可用
+**完成标准：** `openclaw plugins install --link ./packages/adapter-openclaw` 端到端可用
 
 ---
 
