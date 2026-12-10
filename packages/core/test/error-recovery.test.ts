@@ -131,14 +131,16 @@ describe("Rules with extremely long inputs", () => {
     expect(result.triggered).toBe(false);
   });
 
-  it("handles 1MB command string without hanging", () => {
+  // Leave room for the explicit 10s assertion to report a regression before
+  // Vitest's watchdog aborts the test, including on slower runners.
+  it("handles 1MB command string without hanging", { timeout: 12000 }, () => {
     const longCmd = "echo " + "z".repeat(1048576);
-    const start = Date.now();
+    const start = performance.now();
     const result = execGuardRule.check(makeCtx("bash", { command: longCmd }));
-    const duration = Date.now() - start;
+    const duration = performance.now() - start;
 
     expect(result).toBeDefined();
-    expect(duration).toBeLessThan(10000); // Should complete in < 10 seconds
+    expect(duration).toBeLessThan(10000);
   });
 
   it("handles multiple long string params", () => {
