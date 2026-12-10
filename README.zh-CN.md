@@ -115,8 +115,10 @@ mindmap
 ### 30 秒体验（无需配置）
 
 ```bash
-docker run --rm -p 127.0.0.1:9877:9877 ghcr.io/yeasy/carapace
+docker run --rm -p 127.0.0.1:9877:9877 ghcr.io/yeasy/carapace:latest
 ```
+
+`:edge`（以及兼容旧用法的 `:latest`）跟踪 `main` 上最新通过检查的构建。需要可复现部署时请固定镜像摘要；`:sha-<完整 Git 提交 SHA>` 标识特定源码提交的构建。`:0.12.0` 等数字标签只用于已发布的稳定版本，不会随 `main` 更新。
 
 打开 **http://localhost:9877/dashboard** 即可实时查看安全事件。
 

@@ -115,8 +115,10 @@ mindmap
 ### Try It Now (30 seconds, no config needed)
 
 ```bash
-docker run --rm -p 127.0.0.1:9877:9877 ghcr.io/yeasy/carapace
+docker run --rm -p 127.0.0.1:9877:9877 ghcr.io/yeasy/carapace:latest
 ```
+
+Use `:edge` (or the backward-compatible `:latest`) for the newest passing build from `main`. For repeatable deployments, pin the image digest; `:sha-<full-git-commit>` identifies a build from a specific source commit. Numeric tags such as `:0.12.0` are reserved for published stable releases and are never refreshed by a `main` push.
 
 Open **http://localhost:9877/dashboard** to see real-time security events as they happen.
 
