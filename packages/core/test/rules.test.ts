@@ -4502,7 +4502,7 @@ describe("DataExfil", () => {
 
   it("detects Google API key (AIzaSy)", () => {
     const r = rule.check(makeCtx("http_request", {
-      body: "key=AIzaSyABCDEFGHIJKLMNOPQRSTUVWXYZ0123456",
+      body: "key=AIzaSy" + "X".repeat(33),
     }));
     expect(r.triggered).toBe(true);
     expect(r.event?.severity).toBe("critical");

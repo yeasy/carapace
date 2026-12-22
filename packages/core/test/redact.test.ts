@@ -272,9 +272,9 @@ describe("redactSensitiveValues", () => {
   });
 
   it("should redact Google API keys (AIzaSy*)", () => {
-    const params = { key: "AIzaSyA1234567890abcdefghijklmnopqrstuvw" };
+    const params = { key: "AIzaSy" + "X".repeat(33) };
     const result = redactSensitiveValues(params);
-    expect((result.key as string).includes("AIzaSy")).toBe(false);
+    expect(result.key).toBe("[REDACTED]");
   });
 
   it("should redact GitHub OAuth tokens (gho_*)", () => {
